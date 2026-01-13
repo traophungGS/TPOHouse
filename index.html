@@ -1,0 +1,100 @@
+<h1 style="text-align: left; font-family: Calibri; font-weight: bold; font-size: 48px; color: black; margin-top: 30px;">
+  House of TPO 2026-28
+</h1>
+
+<div style="display: flex; gap: 20px; font-family: Calibri; margin-top: 50px;"> 
+
+  <div class="box" style="position: relative; width: 200px; height: 100px; border: 2px solid black;">
+
+    <div class="half" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; background-color: red; cursor: pointer;">
+      <div class="tooltip" style="position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 6px 10px; border-radius: 4px; font-size: 14px; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; z-index: 25;">
+        orthodoron
+      </div>
+    </div>
+
+    <div class="half" style="position: absolute; top: 0; left: 50%; width: 50%; height: 100%; background-color: red; cursor: pointer;">
+      <div class="tooltip" style="position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 6px 10px; border-radius: 4px; font-size: 14px; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; z-index: 25;">
+        canceroustreasure
+      </div>
+    </div>
+
+    <div style="position: absolute; top: 0; left: 50%; width: 0; height: 100%; border-left: 2px dashed black; z-index: 15; pointer-events: none;"></div>
+
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 32px; color: white; z-index: 20; pointer-events: none; text-align: center;">
+      The Secretariats
+    </div>
+  </div>
+
+  <div class="box" style="position: relative; width: 200px; height: 100px; border: 2px solid black;">
+    <div class="half" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; background-color: #ccc; cursor: pointer;">
+      <div class="tooltip" style="position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 6px 10px; border-radius: 4px; font-size: 14px; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; z-index: 25;">
+        Vacant
+      </div>
+    </div>
+    <div class="half" style="position: absolute; top: 0; left: 50%; width: 50%; height: 100%; background-color: #ccc; cursor: pointer;">
+      <div class="tooltip" style="position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 6px 10px; border-radius: 4px; font-size: 14px; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; z-index: 25;">
+        Vacant
+      </div>
+    </div>
+    <div style="position: absolute; top: 0; left: 50%; width: 0; height: 100%; border-left: 2px dashed black; z-index: 15; pointer-events: none;"></div>
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 32px; color: white; z-index: 20; pointer-events: none;">
+      Doanket
+    </div>
+  </div>
+
+  <div class="po" style="position: relative; width: 100px; height: 100px; border: 2px solid black; background-color: red; cursor: pointer; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 32px; color: white;">
+    Podes
+    <div class="tooltip" style="position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 6px 10px; border-radius: 4px; font-size: 14px; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; z-index: 25;">
+      bostic0217
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top: 20px; display: flex; gap: 20px; font-weight: bold; font-family: Calibri;">
+  <div style="display: flex; align-items: center; gap: 6px;">
+    <div style="width: 20px; height: 20px; border: 1px solid black; background-color: red;"></div> Secretarial
+  </div>
+  <div style="display: flex; align-items: center; gap: 6px;">
+    <div style="width: 20px; height: 20px; border: 1px solid black; background-color: #ccc;"></div> Vacant
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.half, .po').forEach(part => {
+  const tooltip = part.querySelector('.tooltip');
+
+  function show() {
+    part.style.opacity = '0.6';
+    if (tooltip) {
+      tooltip.style.visibility = 'visible';
+      tooltip.style.opacity = '1';
+    }
+  }
+
+  function hide() {
+    part.style.opacity = '1';
+    if (tooltip) {
+      tooltip.style.visibility = 'hidden';
+      tooltip.style.opacity = '0';
+    }
+  }
+
+  part.addEventListener('mouseenter', show);
+  part.addEventListener('mouseleave', hide);
+
+  part.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    document.querySelectorAll('.tooltip').forEach(t => {
+      if (t !== tooltip) {
+        t.style.visibility = 'hidden';
+        t.style.opacity = '0';
+        t.parentElement.style.opacity = '1';
+      }
+    });
+    show();
+  });
+
+  document.addEventListener('touchstart', () => hide());
+});
+</script>
